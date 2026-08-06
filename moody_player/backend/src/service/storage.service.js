@@ -1,3 +1,4 @@
+var mongoose  = require('mongoose')
 var Imagekit = require("imagekit")
 var imagekit = new Imagekit({
     publicKey : process.env.IMAGEKIT_PUBLIC_KEY,
@@ -10,7 +11,9 @@ function uploadFile(file) {
         imagekit.upload(
             {
                 file: file.buffer,
-                fileName: "Hello_Co"
+                // fileName: Math.random().toString(36).substring(10)
+                fileName : (new mongoose.Types.ObjectId()).toString(),
+                folder: "cohort-audio"
             },
             (error, result) => {
                 if (error) {
